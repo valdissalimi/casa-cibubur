@@ -8,19 +8,55 @@ html {
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background: #0a0a0a;
-  color: #ffffff;
+  background: #ffffff; /* Changed to white */
+  color: #111827;       /* Changed to dark gray (Tailwind gray-900) */
 }
 
+/* Custom Scrollbar for Light Mode */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: #f3f4f6; /* Changed to light gray (Tailwind gray-100) */
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #f59e0b;
+  background: #f59e0b; /* Kept amber color for branding */
   border-radius: 4px;
+}
+/* Automated Logo Carousel Animation */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 25s linear infinite;
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* Reverse scroll for second row (optional) */
+@keyframes scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-reverse {
+  animation: scroll-reverse 30s linear infinite;
+}
+
+.animate-scroll-reverse:hover {
+  animation-play-state: paused;
 }

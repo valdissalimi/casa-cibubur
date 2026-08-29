@@ -27,11 +27,11 @@ export default function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled ? 'bg-black/95 backdrop-blur-md shadow-lg py-3' : 'bg-transparent py-5'
+        scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        <a href="#home" className="flex items-center gap-2 text-2xl font-bold text-white">
+        <a href="#home" className={`flex items-center gap-2 text-2xl font-bold transition-colors ${scrolled ? 'text-gray-900' : 'text-white'}`}>
           <Film size={28} className="text-amber-500" />
           <span>Casa Cibubur</span>
         </a>
@@ -41,7 +41,7 @@ export default function Navbar() {
             <a 
               key={link.name} 
               href={link.href} 
-              className="font-medium text-gray-300 hover:text-amber-500 transition"
+              className={`font-medium transition-colors ${scrolled ? 'text-gray-700 hover:text-amber-600' : 'text-gray-200 hover:text-white'}`}
             >
               {link.name}
             </a>
@@ -49,14 +49,14 @@ export default function Navbar() {
         </div>
 
         <button className="lg:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
-          {mobileOpen ? <X className="text-white" /> : <Menu className="text-white" />}
+          {mobileOpen ? <X className={scrolled ? 'text-gray-900' : 'text-white'} /> : <Menu className={scrolled ? 'text-gray-900' : 'text-white'} />}
         </button>
       </div>
       
       {mobileOpen && (
-        <div className="lg:hidden bg-black/95 shadow-lg absolute w-full py-4 flex flex-col items-center gap-4">
+        <div className="lg:hidden bg-white/95 backdrop-blur-md shadow-lg absolute w-full py-4 flex flex-col items-center gap-4">
           {links.map((link) => (
-            <a key={link.name} href={link.href} className="text-gray-300 font-medium" onClick={() => setMobileOpen(false)}>
+            <a key={link.name} href={link.href} className="text-gray-700 font-medium" onClick={() => setMobileOpen(false)}>
               {link.name}
             </a>
           ))}
