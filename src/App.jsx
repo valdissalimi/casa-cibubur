@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import {
   Clock, MapPin, Layers, Camera, Building2,
   Home, Briefcase, Bed, UtensilsCrossed, Trees,
-  Sun, Car, Warehouse, Phone, Mail, MessageCircle, Instagram // <-- Added Instagram here
+  Sun, Car, Warehouse, Phone, Mail, MessageCircle, Instagram 
 } from 'lucide-react';
 
 const benefits = [
